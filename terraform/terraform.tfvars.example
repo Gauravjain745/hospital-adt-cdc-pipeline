@@ -1,0 +1,2 @@
+postgres_user     = "adt_admin"
+postgres_password = "change_me"
