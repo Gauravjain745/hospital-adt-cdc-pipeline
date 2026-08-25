@@ -12,3 +12,6 @@ dbt_packages/
 logs/
 terraform/*.tfvars
 !terraform/*.tfvars.example
+dbt/dbt.duckdb
+dbt/dbt.duckdb.wal
+dbt/.user.yml
