@@ -16,3 +16,6 @@ dbt/dbt.duckdb
 dbt/dbt.duckdb.wal
 dbt/.user.yml
 great_expectations/gx_project/
+synthea/output/
+synthea/*.jar
+synthea_run.log
