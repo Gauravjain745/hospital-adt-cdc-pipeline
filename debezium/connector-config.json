@@ -1,0 +1,16 @@
+{
+  "name": "hospital-encounters-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "hospital-adt-postgres",
+    "database.port": "5432",
+    "database.user": "adt_admin",
+    "database.password": "change_me",
+    "database.dbname": "hospital",
+    "topic.prefix": "hospital",
+    "table.include.list": "public.encounters",
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_encounters",
+    "publication.autocreate.mode": "filtered"
+  }
+}
