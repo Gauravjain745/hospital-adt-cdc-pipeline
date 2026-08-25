@@ -1,7 +1,7 @@
 import os
 
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, from_json
+from pyspark.sql.functions import col, from_json, coalesce
 from pyspark.sql.types import StructType, StructField, StringType, LongType
 
 MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT", "http://hospital-adt-minio:9000")
@@ -68,7 +68,7 @@ parsed = raw.select(
 )
 
 bronze = parsed.select(
-    col("envelope.after.id").alias("id"),
+    coalesce(col("envelope.after.id"), col("envelope.before.id")).alias("id"),
     col("envelope.after.patient_id").alias("patient_id"),
     col("envelope.after.organization_id").alias("organization_id"),
     col("envelope.after.provider_id").alias("provider_id"),
