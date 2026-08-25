@@ -1,0 +1,13 @@
+name: hospital_adt
+version: '1.0.0'
+config-version: 2
+profile: hospital_adt
+
+model-paths: ["models"]
+
+models:
+  hospital_adt:
+    staging:
+      +materialized: view
+    silver:
+      +materialized: table

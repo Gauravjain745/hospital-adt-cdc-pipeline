@@ -1,0 +1,18 @@
+hospital_adt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dbt.duckdb
+      threads: 4
+      extensions:
+        - httpfs
+        - delta
+      secrets:
+        - type: s3
+          key_id: minioadmin
+          secret: minioadmin123
+          endpoint: localhost:9000
+          url_style: path
+          use_ssl: false
+          region: us-east-1
